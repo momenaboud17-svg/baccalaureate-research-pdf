@@ -22,6 +22,7 @@ def generate():
     students = request.form.get("students", "").strip()
     main_question = request.form.get("main_question", "").strip()
     sub_questions = request.form.get("sub_questions", "").strip()
+    unit = request.form.get("unit", "").strip()
 
     effective_topic = (
         research_topic
@@ -34,6 +35,7 @@ def generate():
         f"Research Topic: {effective_topic}\n"
         f"Subject: {subject}\n"
         f"Class: {class_label}\n"
+        f"Unit: {unit}\n"
         f"Group Name: {group_name}\n"
         f"Output Language: {output_lang}\n"
         f"Students:\n{students}\n"
@@ -53,26 +55,28 @@ def generate():
     if is_arabic:
         prompt = (
             "اكتب ورقة بحثية أكاديمية شاملة، طويلة، ومفصلة باستفاضة كبيرة باللغة العربية الفصحى بأسلوب الطالب وفريقه، وكأنها كُتبت بالكامل من خلال جهدهم دون أي ذكر للذكاء الاصطناعي أو أي مقدمات إرشادية.\n"
-            "اجعل البحث غنياً بالتفاصيل والشرح والتحليل والربط التاريخي أو العلمي أو العملي والأمثلة والشواهد، واكتب فقرات كاملة متماسكة وموسعة في كل قسم حتى يخرج بحثاً متكاملاً وممتداً (حوالي 10 صفحات عند الطباعة أو التنسيق) دون إيجاز أو تلخيص مخل.\n"
+            "اجعل البحث غنياً بالتفاصيل والشرح والتحليل والربط التاريخي أو العلمي أو العملي والأمثلة والشواهد والمقارنات، واكتب فقرات كاملة متماسكة وموسعة في كل قسم حتى يخرج بحثاً متكاملاً وممتداً (قريباً من 10–14 صفحة عند التنسيق) دون إيجاز أو تلخيص مخل.\n"
             "افصل بوضوح بين موضوع البحث والفصول/المحاور وبين السؤال الرئيسي للبحث والأسئلة الفرعية، وناقش كل سؤال فرعي وكل محور في فقرات متعددة ومعمقة، وأدرج جدولاً منظماً بصيغة Markdown يلخص المحاور أو المقارنات أو النتائج الأساسية.\n"
-            "لا تكتب أي قسم للمراجع أو المصادر في نهاية البحث.\n"
-            "استخدم هذه العناوين الرئيسية فقط:\n"
+            "استخدم هذه العناوين الرئيسية بالترتيب (مع عناوين فرعية واضحة داخل المحاور عند الحاجة):\n"
             "# المقدمة والسؤال الرئيسي للبحث\n"
             "# المحاور التحليلية والأسئلة الفرعية\n"
             "# المقارنة والتحليل التكاملي\n"
-            "# الخاتمة والتوصيات"
+            "# الخاتمة والتوصيات\n"
+            "# المراجع\n"
+            "في قسم المراجع ضع قائمة مصادر واقعية ومناسبة لموضوع البحث (كتب، مقالات، مصادر تاريخية أو علمية موثوقة) بصيغة منظمة."
         )
     else:
         prompt = (
             f"Write a comprehensive, long, and deeply detailed academic research paper in ({output_lang}) in the student team's voice, with no AI mentions or instructional prefaces. "
-            "Expand every section across rich, well-developed analytical paragraphs with thorough explanations, historical or conceptual context, concrete examples, cause-and-effect analysis, and clear reasoning so the paper has substantial length and depth without brief summaries or thin outlines. "
+            "Expand every section across rich, well-developed analytical paragraphs with thorough explanations, historical or conceptual context, concrete examples, cause-and-effect analysis, comparisons, and clear reasoning so the paper has substantial length and depth (roughly 10–14 pages when formatted) without brief summaries or thin outlines. "
             "Clearly separate the research topic and chapters/sections from the main research question and sub-questions, address every sub-question and core dimension in detail, and include a structured Markdown table summarizing key comparisons or findings. "
-            "Do not include any References or Bibliography section at the end.\n"
-            "Use only these exact top-level sections:\n"
+            "Use only these exact top-level sections in order (with clear sub-headings inside analytical sections as needed):\n"
             "# Introduction & Main Research Question\n"
             "# Analytical Sections (Sub-Questions & Core Dimensions)\n"
             "# Comparative & Integrative Synthesis\n"
-            "# Conclusion & Practical Recommendations"
+            "# Conclusion & Practical Recommendations\n"
+            "# References\n"
+            "In the References section, provide a structured list of realistic, topic-appropriate sources (books, articles, historical or scientific references)."
         )
 
     engine = ResearchEngine(model_name="gemini-3.5-flash-lite")
@@ -82,13 +86,17 @@ def generate():
         temperature=0.4,
     )
 
+    # تمرير صريح وموثوق لبيانات الغلاف (مفاتيح متوافقة مع pdf_exporter)
     pdf_path = generate_project_pdf(
         report_markdown=report_markdown,
-        subject_name=subject,
+        title=effective_topic,
+        subject=subject,
         group_name=group_name,
-        students_list=students,
+        students=students,
         research_topic=effective_topic,
+        grade=class_label,
         class_label=class_label,
+        unit=unit or "الوحدة الدراسية المقررة",
     )
 
     return send_file(
