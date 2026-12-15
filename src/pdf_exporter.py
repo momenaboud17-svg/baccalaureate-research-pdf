@@ -33,12 +33,24 @@ def _ensure_font():
     return FONT_NAME if FONT_NAME in pdfmetrics.getRegisteredFontNames() else "Helvetica"
 
 
-def generate_project_pdf(data, output_dir="/tmp/outputs"):
-    os.makedirs(output_dir, exist_ok=True)
+def generate_project_pdf(data=None, output_dir="/tmp/outputs", **kwargs):
+    merged = {}
+    if isinstance(data, dict):
+        merged.update(data)
+    merged.update(kwargs)
+
+    resolved_output_dir = merged.get("output_dir") or output_dir or "/tmp/outputs"
+    os.makedirs(resolved_output_dir, exist_ok=True)
+
     font = _ensure_font()
-    title = data.get("title") or data.get("project_title") or "research_project"
+    title = (
+        merged.get("title")
+        or merged.get("project_title")
+        or merged.get("topic")
+        or "research_project"
+    )
     safe_name = re.sub(r"[^\w\-]+", "_", str(title)).strip("_") or "research_project"
-    pdf_path = os.path.join(output_dir, f"Research_{safe_name}.pdf")
+    pdf_path = os.path.join(resolved_output_dir, f"Research_{safe_name}.pdf")
 
     doc = SimpleDocTemplate(
         pdf_path,
@@ -73,11 +85,11 @@ def generate_project_pdf(data, output_dir="/tmp/outputs"):
     story.append(Spacer(1, 12))
 
     meta_rows = [
-        [_ar(data.get("subject", "")), _ar("المادة الدراسية")],
-        [_ar(data.get("grade", "")), _ar("الفصل")],
-        [_ar(data.get("team_name", "")), _ar("اسم الفريق")],
-        [_ar(data.get("students", "")).replace("\n", "<br/>"), _ar("أسماء الطلاب")],
-        [_ar(data.get("date", "")), _ar("التاريخ")],
+        [_ar(merged.get("subject", "")), _ar("المادة الدراسية")],
+        [_ar(merged.get("grade", "")), _ar("الفصل")],
+        [_ar(merged.get("team_name", "")), _ar("اسم الفريق")],
+        [_ar(merged.get("students", "")).replace("\n", "<br/>"), _ar("أسماء الطلاب")],
+        [_ar(merged.get("date", "")), _ar("التاريخ")],
     ]
     table = Table(meta_rows, colWidths=[340, 180])
     table.setStyle(
@@ -97,10 +109,19 @@ def generate_project_pdf(data, output_dir="/tmp/outputs"):
     story.append(table)
     story.append(Spacer(1, 16))
 
-    content = data.get("content") or data.get("research_text") or data.get("text") or ""
+    content = (
+        merged.get("report_markdown")
+        or merged.get("content")
+        or merged.get("research_text")
+        or merged.get("text")
+        or merged.get("markdown")
+        or ""
+    )
     for block in str(content).split("\n"):
-        if block.strip():
-            story.append(Paragraph(_ar(block.strip()), body_style))
+        cleaned = block.strip()
+        if cleaned:
+            cleaned = re.sub(r"^#{1,6}\s*", "", cleaned).replace("**", "")
+            story.append(Paragraph(_ar(cleaned), body_style))
             story.append(Spacer(1, 6))
 
     doc.build(story)
