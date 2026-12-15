@@ -117,7 +117,7 @@ def generate_project_pdf(
     subject_name: str,
     group_name: str,
     students_list: str = "",
-    output_dir: str = "outputs",
+    output_dir: str = "/tmp/outputs",
     research_topic: str = "",
     class_label: str = "",
 ) -> str:
