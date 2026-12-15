@@ -16,6 +16,8 @@ BACCALAUREATE_SYSTEM_INSTRUCTION = """
 
 DEFAULT_MODEL_CHAIN: List[str] = [
     "gemini-3.5-flash-lite",
+    "gemini-2.5-flash",
+    "gemini-2.5-flash-lite",
 ]
 
 
@@ -67,7 +69,7 @@ def generate_with_resilience(
     call_model_fn,
     models: Iterable[str],
     max_retries_per_model: int = 2,
-    base_delay: float = 1.0,
+    base_delay: float = 1.5,
 ) -> str:
     last_error: Optional[Exception] = None
 
@@ -115,7 +117,7 @@ class ResearchEngine:
         model_name: str,
         full_prompt: str,
         temperature: float,
-        timeout: int = 60,
+        timeout: int = 45,
     ) -> str:
         payload = {
             "systemInstruction": {
@@ -176,5 +178,5 @@ class ResearchEngine:
             ),
             models=self.models,
             max_retries_per_model=2,
-            base_delay=1.0,
+            base_delay=1.5,
         )
