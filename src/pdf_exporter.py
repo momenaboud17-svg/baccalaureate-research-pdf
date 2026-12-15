@@ -121,7 +121,11 @@ def _parse_sections(md: str):
         clean = re.sub(r"^#{1,6}\s*", "", line).replace("**", "").strip()
 
         # اكتشاف العناوين الرئيسية للفهرس
-        if line.startswith("#") or re.match(r"^(المقدمة|الخاتمة|أولاً|ثانياً|ثالثاً|رابعاً|خامساً|سادساً|\d+[\-\.])\s+", clean):
+        if line.startswith("#") or re.match(
+            r"^(المقدمة|الخاتمة|المراجع|References|أولاً|ثانياً|ثالثاً|رابعاً|خامساً|سادساً|\d+[\-\.])\s+",
+            clean,
+            re.IGNORECASE,
+        ):
             if len(clean) <= 95 and "؟" not in clean:
                 toc_items.append(clean)
             body_blocks.append(("heading", clean))
@@ -170,17 +174,17 @@ def generate_project_pdf(data=None, output_dir="/tmp/outputs", **kwargs) -> str:
 
     title = _pick_first(
         merged,
-        ["title", "project_title", "research_title", "topic", "subject_title"],
+        ["title", "research_topic", "project_title", "research_title", "topic", "subject_title"],
         default="ورقة بحثية أكاديمية",
     )
     subject = _pick_first(
         merged,
-        ["subject", "course", "course_name", "material", "discipline"],
+        ["subject", "subject_name", "course", "course_name", "material", "discipline"],
         default="التاريخ",
     )
     grade = _pick_first(
         merged,
-        ["grade", "class_name", "classroom", "level"],
+        ["grade", "class_label", "class_name", "classroom", "level"],
         default="الصف الثاني الثانوي",
     )
     unit = _pick_first(
@@ -195,7 +199,7 @@ def generate_project_pdf(data=None, output_dir="/tmp/outputs", **kwargs) -> str:
     )
     students = _pick_first(
         merged,
-        ["students", "student_names", "members", "team_members", "authors"],
+        ["students", "students_list", "student_names", "members", "team_members", "authors"],
         default="-",
     )
 
@@ -365,9 +369,16 @@ def generate_project_pdf(data=None, output_dir="/tmp/outputs", **kwargs) -> str:
     story.append(Spacer(1, 14))
 
     # جدول بيانات الغلاف (مطابق لتنظيم النموذج المرجعي)
-    student_list = [s.strip() for s in str(students).splitlines() if s.strip()]
-    if len(student_list) == 1 and "،" in student_list[0]:
-        student_list = [s.strip() for s in student_list[0].split("،") if s.strip()]
+    # تقسيم أسماء الطلاب: يدعم السطور الجديدة والفواصل العربية/الإنجليزية
+    student_list = []
+    for part in re.split(r"[\n\r]+", str(students)):
+        part = part.strip()
+        if not part:
+            continue
+        if "،" in part or "," in part:
+            student_list.extend([s.strip() for s in re.split(r"[،,]", part) if s.strip()])
+        else:
+            student_list.append(part)
 
     # تقسيم أسماء الطلاب إلى عمودين داخل صف أعضاء الفريق
     mid = (len(student_list) + 1) // 2
