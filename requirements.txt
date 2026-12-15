@@ -1,10 +1,6 @@
-Flask
-gunicorn
-PyMuPDF
-pypdf
-reportlab
-xhtml2pdf
-arabic-reshaper
-python-bidi
-python-dotenv
-requests
+﻿Flask==2.3.3
+gunicorn==23.0.0
+python-dotenv==1.0.1
+requests==2.32.4
+pypdf==5.9.0
+reportlab==3.6.13
