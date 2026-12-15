@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>مولّد أبحاث البكالوريا PDF</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(145deg, #e0e7ff 0%, #f8fafc 50%, #e2e8f0 100%);
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .page-wrapper {
+      flex: 1;
+      padding: 20px 14px 16px;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 26px;
+      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.08);
+      border: 1px solid #e2e8f0;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      background: #eff6ff;
+      color: #1e3a8a;
+      border: 1px solid #bfdbfe;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .mobile-pill {
+      display: inline-flex;
+      align-items: center;
+      background: #f0fdf4;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      color: #1e3a8a;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    p.subtitle {
+      margin: 0 0 18px;
+      color: #475569;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .topic-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-right: 4px solid #1e3a8a;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 20px;
+    }
+
+    .topic-label {
+      font-size: 12.5px;
+      color: #64748b;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .topic-value {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0f172a;
+      text-align: left;
+      word-break: break-word;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .field {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 700;
+      font-size: 13.5px;
+      color: #1e293b;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 11px 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 14.5px;
+      color: #0f172a;
+      background: #ffffff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #1e3a8a;
+      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.14);
+    }
+
+    textarea {
+      min-height: 96px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    button {
+      width: 100%;
+      min-height: 48px;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.22);
+      transition: transform 0.15s, box-shadow 0.2s, opacity 0.2s;
+      touch-action: manipulation;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.28);
+    }
+
+    button:active {
+      transform: scale(0.99);
+    }
+
+    button:disabled {
+      opacity: 0.78;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .status-note {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #475569;
+      text-align: center;
+      min-height: 20px;
+      line-height: 1.5;
+    }
+
+    footer {
+      width: 100%;
+      text-align: center;
+      padding: 12px 16px 20px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    @media (max-width: 640px) {
+      .page-wrapper {
+        padding: 12px 10px 10px;
+      }
+      .container {
+        padding: 18px 14px;
+        border-radius: 14px;
+      }
+      h1 {
+        font-size: 20px;
+      }
+      p.subtitle {
+        font-size: 13px;
+        margin-bottom: 14px;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+      .topic-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        padding: 10px 12px;
+      }
+      .topic-value {
+        text-align: right;
+        font-size: 14px;
+      }
+      input, select, textarea {
+        font-size: 16px;
+        padding: 11px 12px;
+      }
+      button {
+        font-size: 15.5px;
+        min-height: 50px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <div class="container">
+      <div class="top-bar">
+        <span class="header-badge">مشروع البكالوريا الأكاديمي</span>
+        <span class="mobile-pill">متوافق مع الهاتف والكمبيوتر</span>
+      </div>
+
+      <h1>إعداد وتوليد بحث البكالوريا (PDF)</h1>
+      <p class="subtitle">حدّد موضوع البحث والمادة والأسئلة لتوليد ورقة بحثية متكاملة وتحميلها بصيغة PDF.</p>
+
+      <div class="topic-banner">
+        <span class="topic-label">موضوع البحث الحالي:</span>
+        <span class="topic-value" id="live-topic-display">لم يُحدَّد بعد (سيُعرض هنا تلقائياً)</span>
+      </div>
+
+      <form id="research-form" action="/generate" method="POST">
+        <div class="field">
+          <label for="research_topic">موضوع البحث / عنوان البحث</label>
+          <input
+            id="research_topic"
+            name="research_topic"
+            type="text"
+            placeholder="مثال: دور أحمس الأول في طرد الهكسوس وتأسيس الدولة الحديثة"
+            required
+          />
+        </div>
+
+        <div class="grid">
+          <div class="field">
+            <label for="subject">المادة الدراسية</label>
+            <input id="subject" name="subject" type="text" placeholder="مثال: التاريخ / الإنجليزية / الأحياء" required />
+          </div>
+          <div class="field">
+            <label for="class_label">الفصل</label>
+            <input id="class_label" name="class_label" type="text" placeholder="مثال: ثاني ثانوي - فصل 2أ" />
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="field">
+            <label for="group_name">اسم الفريق</label>
+            <input id="group_name" name="group_name" type="text" placeholder="مثال: Sparks of Future" required />
+          </div>
+          <div class="field">
+            <label for="output_lang">لغة البحث</label>
+            <select id="output_lang" name="output_lang">
+              <option value="Arabic" selected>العربية</option>
+              <option value="English">English</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="students">أسماء الطلاب (كل طالب في سطر)</label>
+          <textarea id="students" name="students" placeholder="مثال:&#10;مؤمن عبود جابر&#10;مصطفى إبراهيم محمد" required></textarea>
+        </div>
+
+        <div class="field">
+          <label for="main_question">السؤال الرئيسي للمشروع</label>
+          <textarea id="main_question" name="main_question" placeholder="اكتب السؤال البحثي الرئيسي بوضوح..." required></textarea>
+        </div>
+
+        <div class="field">
+          <label for="sub_questions">الأسئلة الفرعية أو المحاور</label>
+          <textarea id="sub_questions" name="sub_questions" placeholder="اكتب المحاور أو الأسئلة الفرعية المطلوب تغطيتها..." required></textarea>
+        </div>
+
+        <button id="submit-btn" type="submit">توليد وتحميل ملف PDF</button>
+        <div class="status-note" id="status-note"></div>
+      </form>
+    </div>
+  </div>
+
+  <footer>By Momen Aboud</footer>
+
+  <script>
+    const topicInput = document.getElementById("research_topic");
+    const subjectInput = document.getElementById("subject");
+    const topicDisplay = document.getElementById("live-topic-display");
+    const form = document.getElementById("research-form");
+    const submitBtn = document.getElementById("submit-btn");
+    const statusNote = document.getElementById("status-note");
+    const defaultBtnText = submitBtn.textContent;
+
+    function updateTopicBanner() {
+      const topicVal = topicInput.value.trim();
+      const subjectVal = subjectInput.value.trim();
+      if (topicVal) {
+        topicDisplay.textContent = subjectVal ? `${topicVal} (${subjectVal})` : topicVal;
+      } else if (subjectVal) {
+        topicDisplay.textContent = `بحث مادة: ${subjectVal}`;
+      } else {
+        topicDisplay.textContent = "لم يُحدَّد بعد (سيُعرض هنا تلقائياً)";
+      }
+    }
+
+    topicInput.addEventListener("input", updateTopicBanner);
+    subjectInput.addEventListener("input", updateTopicBanner);
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = "جاري توليد البحث وتجهيز ملف PDF...";
+      statusNote.style.color = "#475569";
+      statusNote.textContent = "جاري إعداد البحث، سيتم التنزيل تلقائياً فور الانتهاء...";
+
+      try {
+        const formData = new FormData(form);
+        const response = await fetch(form.action, {
+          method: "POST",
+          body: formData,
+        });
+
+        if (!response.ok) {
+          throw new Error(`فشل التوليد (${response.status})`);
+        }
+
+        const disposition = response.headers.get("Content-Disposition") || "";
+        const match = disposition.match(/filename="?([^";]+)"?/i);
+        const fileName = match ? match[1] : "Research_Paper.pdf";
+
+        const blob = await response.blob();
+        const url = window.URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = fileName;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.URL.revokeObjectURL(url);
+
+        statusNote.style.color = "#166534";
+        statusNote.textContent = "تم إنشاء ملف PDF وتنزيله بنجاح.";
+      } catch (err) {
+        statusNote.style.color = "#b91c1c";
+        statusNote.textContent = "حدث خطأ أثناء التوليد، حاول مرة أخرى.";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = defaultBtnText;
+      }
+    });
+  </script>
+</body>
+</html>
