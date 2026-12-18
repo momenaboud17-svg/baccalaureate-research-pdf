@@ -7,7 +7,7 @@
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
-      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", Arial, sans-serif;
     }
 
     body {
@@ -17,31 +17,50 @@
       display: flex;
       flex-direction: column;
       background:
-        radial-gradient(ellipse 80% 50% at 20% -10%, rgba(99, 102, 241, 0.28), transparent 55%),
-        radial-gradient(ellipse 70% 45% at 90% 10%, rgba(14, 165, 233, 0.22), transparent 50%),
-        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(59, 130, 246, 0.15), transparent 45%),
-        linear-gradient(160deg, #eef2ff 0%, #f8fafc 40%, #e0f2fe 100%);
+        radial-gradient(ellipse 90% 60% at 10% -15%, rgba(251, 191, 36, 0.22), transparent 55%),
+        radial-gradient(ellipse 70% 50% at 95% 5%, rgba(37, 99, 235, 0.18), transparent 50%),
+        radial-gradient(ellipse 55% 40% at 50% 110%, rgba(14, 165, 233, 0.14), transparent 45%),
+        linear-gradient(165deg, #eef2ff 0%, #f8fafc 38%, #e0f2fe 100%);
       color: #0f172a;
       -webkit-tap-highlight-color: transparent;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* soft decorative tech dots */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle at 12% 28%, rgba(37, 99, 235, 0.07) 0 2px, transparent 3px),
+        radial-gradient(circle at 78% 18%, rgba(251, 191, 36, 0.09) 0 2px, transparent 3px),
+        radial-gradient(circle at 88% 72%, rgba(14, 165, 233, 0.07) 0 2px, transparent 3px),
+        radial-gradient(circle at 22% 82%, rgba(99, 102, 241, 0.06) 0 1.5px, transparent 2.5px);
+      background-size: 100% 100%;
+      z-index: 0;
     }
 
     .page-wrapper {
       flex: 1;
-      padding: 22px 14px 12px;
+      padding: 22px 14px 10px;
+      position: relative;
+      z-index: 1;
     }
 
     .container {
-      max-width: 820px;
+      max-width: 840px;
       margin: 0 auto;
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-radius: 20px;
-      padding: 28px 26px 24px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 22px;
+      padding: 28px 26px 22px;
       box-shadow:
-        0 20px 50px rgba(15, 23, 42, 0.1),
-        0 0 0 1px rgba(255, 255, 255, 0.7) inset;
-      border: 1px solid rgba(226, 232, 240, 0.9);
+        0 22px 55px rgba(15, 23, 42, 0.1),
+        0 0 0 1px rgba(255, 255, 255, 0.75) inset;
+      border: 1px solid rgba(226, 232, 240, 0.95);
       position: relative;
       overflow: hidden;
     }
@@ -53,7 +72,7 @@
       right: 0;
       left: 0;
       height: 4px;
-      background: linear-gradient(90deg, #1e3a8a, #2563eb, #0ea5e9);
+      background: linear-gradient(90deg, #f59e0b, #2563eb, #0ea5e9);
     }
 
     .top-bar {
@@ -62,7 +81,7 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .header-badge {
@@ -93,28 +112,45 @@
     .brand-row {
       display: flex;
       align-items: center;
-      gap: 14px;
-      margin-bottom: 8px;
+      gap: 16px;
+      margin-bottom: 6px;
     }
 
+    /* Avatar inspired by the tech yellow circular portrait */
     .avatar-ring {
-      width: 56px;
-      height: 56px;
+      width: 64px;
+      height: 64px;
       border-radius: 50%;
-      background: linear-gradient(145deg, #fbbf24, #f59e0b, #fcd34d);
+      background:
+        radial-gradient(circle at 35% 30%, #fde68a, #fbbf24 45%, #f59e0b 100%);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.35);
-      border: 3px solid #fff;
+      box-shadow:
+        0 8px 20px rgba(245, 158, 11, 0.4),
+        0 0 0 3px #fff,
+        0 0 0 5px rgba(251, 191, 36, 0.35);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .avatar-ring::after {
+      content: "</>";
+      position: absolute;
+      bottom: 4px;
+      font-size: 9px;
+      font-weight: 800;
+      color: rgba(30, 58, 138, 0.55);
+      letter-spacing: -0.5px;
     }
 
     .avatar-ring span {
-      font-size: 22px;
+      font-size: 26px;
       font-weight: 800;
       color: #1e3a8a;
       line-height: 1;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.5);
     }
 
     h1 {
@@ -126,7 +162,7 @@
     }
 
     p.subtitle {
-      margin: 0 0 16px;
+      margin: 0;
       color: #475569;
       font-size: 14px;
       line-height: 1.65;
@@ -142,7 +178,7 @@
       border-right: 4px solid #1e3a8a;
       border-radius: 12px;
       padding: 12px 14px;
-      margin-bottom: 20px;
+      margin: 16px 0 20px;
     }
 
     .topic-label {
@@ -245,25 +281,35 @@
     footer {
       width: 100%;
       text-align: center;
-      padding: 14px 16px 22px;
+      padding: 16px 16px 24px;
       font-size: 13px;
       font-weight: 600;
       color: #475569;
-      line-height: 1.7;
+      line-height: 1.75;
+      position: relative;
+      z-index: 1;
     }
 
     footer .credit-main {
       display: block;
       color: #1e3a8a;
       font-weight: 800;
-      font-size: 14px;
+      font-size: 14.5px;
     }
 
     footer .credit-sub {
       display: block;
       color: #64748b;
       font-size: 12.5px;
-      margin-top: 2px;
+      margin-top: 3px;
+    }
+
+    footer .credit-line {
+      width: 48px;
+      height: 3px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #f59e0b, #2563eb);
+      margin: 0 auto 10px;
     }
 
     @media (max-width: 640px) {
@@ -272,14 +318,13 @@
       }
       .container {
         padding: 20px 14px 18px;
-        border-radius: 16px;
+        border-radius: 18px;
       }
       h1 {
         font-size: 19px;
       }
       p.subtitle {
         font-size: 13px;
-        margin-bottom: 14px;
       }
       .grid {
         grid-template-columns: 1fr;
@@ -304,11 +349,15 @@
         min-height: 50px;
       }
       .avatar-ring {
-        width: 48px;
-        height: 48px;
+        width: 52px;
+        height: 52px;
       }
       .avatar-ring span {
-        font-size: 18px;
+        font-size: 20px;
+      }
+      .avatar-ring::after {
+        font-size: 8px;
+        bottom: 3px;
       }
     }
   </style>
@@ -322,16 +371,16 @@
       </div>
 
       <div class="brand-row">
-        <div class="avatar-ring" title="مؤمن عبود">
+        <div class="avatar-ring" title="مؤمن عبود · Momen Aboud">
           <span>م</span>
         </div>
         <div>
           <h1>إعداد وتوليد بحث البكالوريا (PDF)</h1>
-          <p class="subtitle" style="margin:0">حدّد موضوع البحث والمادة والأسئلة لتوليد ورقة بحثية متكاملة وتحميلها بصيغة PDF.</p>
+          <p class="subtitle">حدّد موضوع البحث والمادة والأسئلة لتوليد ورقة بحثية متكاملة وتحميلها بصيغة PDF.</p>
         </div>
       </div>
 
-      <div class="topic-banner" style="margin-top:16px">
+      <div class="topic-banner">
         <span class="topic-label">موضوع البحث الحالي:</span>
         <span class="topic-value" id="live-topic-display">لم يُحدَّد بعد (سيُعرض هنا تلقائياً)</span>
       </div>
@@ -379,7 +428,7 @@
             </select>
           </div>
           <div class="field">
-            <!-- مساحة متوازنة في الشبكة -->
+            <!-- spacer for grid balance -->
           </div>
         </div>
 
@@ -405,6 +454,7 @@
   </div>
 
   <footer>
+    <div class="credit-line"></div>
     <span class="credit-main">بواسطة الطالب مؤمن عبود · Momen Aboud</span>
     <span class="credit-sub">بدعم وتشجيع مستر بيشوي بشرا</span>
   </footer>
