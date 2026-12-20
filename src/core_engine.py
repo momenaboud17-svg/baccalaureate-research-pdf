@@ -14,10 +14,12 @@ BACCALAUREATE_SYSTEM_INSTRUCTION = """
 5. اجعل البحث طويلاً وشاملاً وممتداً (بحجم بحث مدرسي أكاديمي كامل)، مع مقدمة معمّقة، ومحاور تحليلية متعددة، وخاتمة، ثم قسم واضح بعنوان «المراجع» أو «References» في النهاية يتضمن مصادر واقعية مناسبة لموضوع البحث.
 """
 
+# نماذج متاحة حالياً (ديسمبر 2026) — تم إزالة gemini-2.5-* لأنها غير متاحة للمستخدمين الجدد
 DEFAULT_MODEL_CHAIN: List[str] = [
     "gemini-3.5-flash-lite",
-    "gemini-2.5-flash",
-    "gemini-2.5-flash-lite",
+    "gemini-3.6-flash",
+    "gemini-3.8-flash",
+    "gemini-3.1-flash-lite",
 ]
 
 
@@ -60,16 +62,23 @@ def _is_transient_error(error_text: str) -> bool:
         "high demand",
         "resource_exhausted",
         "timed out",
+        "timeout",
         "connection",
+        "temporarily",
     )
     return any(marker in lowered for marker in transient_markers)
+
+
+def _is_not_found_error(error_text: str) -> bool:
+    lowered = error_text.lower()
+    return "404" in lowered or "not_found" in lowered or "no longer available" in lowered
 
 
 def generate_with_resilience(
     call_model_fn,
     models: Iterable[str],
-    max_retries_per_model: int = 2,
-    base_delay: float = 1.5,
+    max_retries_per_model: int = 3,
+    base_delay: float = 2.0,
 ) -> str:
     last_error: Optional[Exception] = None
 
@@ -79,10 +88,20 @@ def generate_with_resilience(
                 return call_model_fn(model_name=model_name)
             except Exception as exc:
                 last_error = exc
-                if not _is_transient_error(str(exc)) or attempt == max_retries_per_model - 1:
+                err_text = str(exc)
+
+                # نموذج غير موجود — انتقل فوراً للتالي بدون إعادة محاولة
+                if _is_not_found_error(err_text):
                     break
-                sleep_for = base_delay * (2 ** attempt)
-                time.sleep(sleep_for)
+
+                # خطأ مؤقت — أعد المحاولة مع تأخير
+                if _is_transient_error(err_text) and attempt < max_retries_per_model - 1:
+                    sleep_for = base_delay * (2 ** attempt)
+                    time.sleep(sleep_for)
+                    continue
+
+                # غير قابل للاستعادة على هذا النموذج — انتقل للتالي
+                break
 
     raise RuntimeError(
         f"تعذر إتمام التوليد بعد عدة محاولات عبر النماذج المتاحة. آخر خطأ: {last_error}"
@@ -117,7 +136,7 @@ class ResearchEngine:
         model_name: str,
         full_prompt: str,
         temperature: float,
-        timeout: int = 90,
+        timeout: int = 120,
     ) -> str:
         payload = {
             "systemInstruction": {
@@ -150,11 +169,17 @@ class ResearchEngine:
         data = response.json()
         candidates = data.get("candidates", [])
         if not candidates:
-            return ""
+            # أحياناً يرجع API بدون candidates عند الضغط العالي
+            raise RuntimeError(
+                f"[{model_name}] لم يُرجع النموذج محتوى (candidates فارغة). قد يكون الضغط عالياً."
+            )
 
         parts = candidates[0].get("content", {}).get("parts", [])
         texts = [p.get("text", "") for p in parts if "text" in p]
-        return "".join(texts).strip()
+        result = "".join(texts).strip()
+        if not result:
+            raise RuntimeError(f"[{model_name}] المحتوى المُرجع فارغ.")
+        return result
 
     def ask_research_assistant(
         self,
@@ -177,6 +202,6 @@ class ResearchEngine:
                 temperature=temperature,
             ),
             models=self.models,
-            max_retries_per_model=2,
-            base_delay=1.5,
+            max_retries_per_model=3,
+            base_delay=2.0,
         )
