@@ -23,49 +23,37 @@
       overflow-x: hidden;
     }
 
+    /* Soft static tech glow - no movement */
     body::before {
       content: "";
       position: fixed;
       inset: 0;
       background:
-        radial-gradient(ellipse 80% 60% at 20% 10%, rgba(56, 189, 248, 0.12), transparent 50%),
-        radial-gradient(ellipse 70% 50% at 85% 80%, rgba(99, 102, 241, 0.10), transparent 50%),
-        radial-gradient(ellipse 50% 40% at 50% 50%, rgba(14, 165, 233, 0.05), transparent 60%);
+        radial-gradient(ellipse 70% 50% at 15% 15%, rgba(56, 189, 248, 0.10), transparent 55%),
+        radial-gradient(ellipse 60% 45% at 90% 85%, rgba(99, 102, 241, 0.09), transparent 55%);
       z-index: 0;
       pointer-events: none;
     }
 
-    .tech-float {
+    /* Static faint code accents (no animation) */
+    .tech-mark {
       position: fixed;
       z-index: 0;
       pointer-events: none;
       user-select: none;
       font-family: "Consolas", "Courier New", monospace;
       font-weight: 700;
-      opacity: 0.22;
+      opacity: 0.08;
       color: #38bdf8;
-      animation: floatY 8s ease-in-out infinite;
-      text-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
     }
-    .tech-float.t1 { top: 7%;  left: 5%;  font-size: 26px; animation-delay: 0s; }
-    .tech-float.t2 { top: 16%; right: 7%;  font-size: 22px; color: #818cf8; animation-delay: 1.1s; }
-    .tech-float.t3 { top: 38%; left: 4%;  font-size: 20px; color: #22d3ee; animation-delay: 2s; }
-    .tech-float.t4 { top: 62%; right: 6%; font-size: 24px; animation-delay: 0.6s; }
-    .tech-float.t5 { top: 76%; left: 11%; font-size: 18px; color: #a5b4fc; animation-delay: 2.8s; }
-    .tech-float.t6 { top: 28%; right: 14%; font-size: 17px; color: #67e8f9; animation-delay: 1.6s; }
-    .tech-float.t7 { top: 52%; left: 16%; font-size: 21px; animation-delay: 2.4s; }
-    .tech-float.t8 { top: 11%; left: 42%; font-size: 16px; color: #c4b5fd; animation-delay: 0.3s; }
-    .tech-float.t9 { top: 70%; right: 20%; font-size: 15px; color: #38bdf8; animation-delay: 1.9s; }
-    .tech-float.t10 { top: 45%; right: 3%; font-size: 19px; color: #818cf8; animation-delay: 3.2s; }
-
-    @keyframes floatY {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-16px) rotate(3deg); }
-    }
+    .tech-mark.m1 { top: 10%; left: 6%;  font-size: 28px; }
+    .tech-mark.m2 { top: 22%; right: 8%; font-size: 22px; color: #818cf8; }
+    .tech-mark.m3 { bottom: 18%; left: 8%; font-size: 24px; }
+    .tech-mark.m4 { bottom: 28%; right: 7%; font-size: 20px; color: #22d3ee; }
 
     .page-wrapper {
       flex: 1;
-      padding: 22px 14px 14px;
+      padding: 24px 14px 16px;
       position: relative;
       z-index: 1;
       display: flex;
@@ -77,15 +65,11 @@
       width: 100%;
       max-width: 560px;
       margin: 0 auto;
-      background: rgba(15, 23, 42, 0.78);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-radius: 22px;
-      padding: 24px 22px 22px;
-      box-shadow:
-        0 25px 50px rgba(0, 0, 0, 0.4),
-        0 0 0 1px rgba(148, 163, 184, 0.12) inset;
-      border: 1px solid rgba(148, 163, 184, 0.16);
+      background: rgba(15, 23, 42, 0.88);
+      border-radius: 20px;
+      padding: 26px 22px 22px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(148, 163, 184, 0.14);
       position: relative;
       overflow: hidden;
     }
@@ -98,7 +82,6 @@
       left: 0;
       height: 3px;
       background: linear-gradient(90deg, #38bdf8, #6366f1, #22d3ee);
-      opacity: 0.9;
     }
 
     .top-bar {
@@ -113,9 +96,9 @@
     .header-badge {
       display: inline-flex;
       align-items: center;
-      background: rgba(30, 58, 138, 0.4);
+      background: rgba(30, 58, 138, 0.45);
       color: #bfdbfe;
-      border: 1px solid rgba(96, 165, 250, 0.3);
+      border: 1px solid rgba(96, 165, 250, 0.28);
       padding: 6px 13px;
       border-radius: 999px;
       font-size: 11.5px;
@@ -125,9 +108,9 @@
     .mobile-pill {
       display: inline-flex;
       align-items: center;
-      background: rgba(6, 78, 59, 0.35);
+      background: rgba(6, 78, 59, 0.4);
       color: #6ee7b7;
-      border: 1px solid rgba(52, 211, 153, 0.25);
+      border: 1px solid rgba(52, 211, 153, 0.22);
       padding: 6px 12px;
       border-radius: 999px;
       font-size: 11px;
@@ -155,8 +138,8 @@
       display: flex;
       flex-direction: column;
       gap: 4px;
-      background: rgba(30, 41, 59, 0.6);
-      border: 1px solid rgba(100, 116, 139, 0.3);
+      background: rgba(30, 41, 59, 0.65);
+      border: 1px solid rgba(100, 116, 139, 0.28);
       border-right: 3px solid #38bdf8;
       border-radius: 14px;
       padding: 12px 14px;
@@ -191,11 +174,11 @@
       min-height: 46px;
       padding: 12px 14px;
       border: 1px solid rgba(100, 116, 139, 0.35);
-      border-radius: 13px;
+      border-radius: 12px;
       font-size: 14.5px;
       color: #f1f5f9;
-      background: rgba(15, 23, 42, 0.55);
-      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+      background: rgba(15, 23, 42, 0.6);
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     input::placeholder, textarea::placeholder { color: #64748b; }
@@ -203,8 +186,7 @@
     input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: #38bdf8;
-      background: rgba(15, 23, 42, 0.75);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
     }
 
     select {
@@ -235,20 +217,20 @@
       margin-top: 6px;
       padding: 13px 18px;
       border: none;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 45%, #0ea5e9 100%);
+      border-radius: 13px;
+      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 50%, #0ea5e9 100%);
       color: #ffffff;
       font-size: 15.5px;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 10px 28px rgba(37, 99, 235, 0.32);
-      transition: transform 0.15s, box-shadow 0.2s, opacity 0.2s;
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.3);
+      transition: transform 0.12s, box-shadow 0.2s, opacity 0.2s;
       touch-action: manipulation;
     }
 
     button:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 32px rgba(37, 99, 235, 0.4);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.38);
     }
 
     button:active { transform: scale(0.99); }
@@ -278,7 +260,7 @@
     }
 
     footer .credit-line {
-      width: 48px;
+      width: 44px;
       height: 3px;
       border-radius: 99px;
       background: linear-gradient(90deg, #38bdf8, #6366f1);
@@ -302,7 +284,7 @@
 
     @media (min-width: 640px) {
       .page-wrapper {
-        padding: 32px 16px 18px;
+        padding: 36px 16px 20px;
         align-items: center;
       }
       .container {
@@ -318,17 +300,11 @@
   </style>
 </head>
 <body>
-  <!-- Floating tech icons -->
-  <span class="tech-float t1"></></span>
-  <span class="tech-float t2">{ }</span>
-  <span class="tech-float t3">01</span>
-  <span class="tech-float t4"></></span>
-  <span class="tech-float t5">fn()</span>
-  <span class="tech-float t6">[ ]</span>
-  <span class="tech-float t7"></></span>
-  <span class="tech-float t8">#</span>
-  <span class="tech-float t9"><div></span>
-  <span class="tech-float t10">{ }</span>
+  <!-- Static faint tech marks only (no animation) -->
+  <span class="tech-mark m1"></></span>
+  <span class="tech-mark m2">{ }</span>
+  <span class="tech-mark m3">01</span>
+  <span class="tech-mark m4"></></span>
 
   <div class="page-wrapper">
     <div class="container">
