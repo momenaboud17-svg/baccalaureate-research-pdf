@@ -23,7 +23,6 @@
       overflow-x: hidden;
     }
 
-    /* Soft static tech glow - no movement */
     body::before {
       content: "";
       position: fixed;
@@ -35,7 +34,6 @@
       pointer-events: none;
     }
 
-    /* Static faint code accents (no animation) */
     .tech-mark {
       position: fixed;
       z-index: 0;
@@ -253,10 +251,10 @@
     footer {
       width: 100%;
       text-align: center;
-      padding: 16px 16px 24px;
+      padding: 18px 16px 28px;
       position: relative;
       z-index: 1;
-      line-height: 1.7;
+      line-height: 1.75;
     }
 
     footer .credit-line {
@@ -264,22 +262,38 @@
       height: 3px;
       border-radius: 99px;
       background: linear-gradient(90deg, #38bdf8, #6366f1);
-      margin: 0 auto 12px;
+      margin: 0 auto 14px;
+    }
+
+    footer .credit-label {
+      display: block;
+      color: #94a3b8;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 2px;
     }
 
     footer .credit-main {
       display: block;
       color: #e2e8f0;
       font-weight: 800;
-      font-size: 14px;
+      font-size: 14.5px;
+      margin-bottom: 10px;
+    }
+
+    footer .credit-sub-label {
+      display: block;
+      color: #94a3b8;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 2px;
     }
 
     footer .credit-sub {
       display: block;
-      color: #94a3b8;
-      font-size: 12.5px;
-      margin-top: 4px;
-      font-weight: 600;
+      color: #cbd5e1;
+      font-size: 13.5px;
+      font-weight: 700;
     }
 
     @media (min-width: 640px) {
@@ -300,7 +314,6 @@
   </style>
 </head>
 <body>
-  <!-- Static faint tech marks only (no animation) -->
   <span class="tech-mark m1"></></span>
   <span class="tech-mark m2">{ }</span>
   <span class="tech-mark m3">01</span>
@@ -381,8 +394,10 @@
 
   <footer>
     <div class="credit-line"></div>
-    <span class="credit-main">بواسطة الطالب مؤمن عبود · Momen Aboud</span>
-    <span class="credit-sub">مع دعم وتشجيع أ / بيشوي بشرا</span>
+    <span class="credit-label">عمل الطالب</span>
+    <span class="credit-main">مؤمن عبود · Momen Aboud</span>
+    <span class="credit-sub-label">تحت إشراف</span>
+    <span class="credit-sub">أ / بيشوى بشرى</span>
   </footer>
 
   <script>
